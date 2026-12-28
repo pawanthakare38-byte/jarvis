@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>जारविस</title>
+<style>
+body{margin:0;background:#05080c;color:#cfe8ff;font-family:sans-serif;padding:14px}
+h1{text-align:center;color:#7fe6ff}
+#orb{width:130px;height:130px;margin:10px auto;border-radius:50%;background:radial-gradient(circle,#fff 5%,#7fe6ff 20%,#07263a 45%,#061018 70%);border:3px solid #2fb8ff;box-shadow:0 0 25px #2fb8ff}
+#orb.on{box-shadow:0 0 45px #7fe6ff}
+#status{text-align:center;font-size:13px;color:#7fb8d9;margin-bottom:10px}
+button{background:#0b1b26;border:1px solid #2fb8ff;color:#7fe6ff;border-radius:8px;padding:10px;font-size:14px;margin:3px}
+.card{background:#0a141c;border:1px solid #1c2b38;border-radius:12px;padding:10px;margin-bottom:10px}
+#log{max-height:160px;overflow-y:auto;font-size:13px}
+input{background:#07131c;border:1px solid #1c2b38;color:#dcefff;border-radius:6px;padding:8px;font-size:14px;width:100%;margin-bottom:6px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<h1>जारविस</h1>
+<div id="orb"></div>
+<div id="status">नीचे बटन दबाइए और बोलिए</div>
+<div style="text-align:center">
+<button id="b1">बोलिए</button>
+<button id="b2">लगातार सुनो: बंद</button>
+</div>
+<div class="card"><div id="log"></div></div>
+<div class="card">
+<b>संपर्क जोड़ो</b>
+<input id="cn" placeholder="नाम">
+<input id="cp" placeholder="नंबर, जैसे 919876543210">
+<button id="add">जोड़ो</button>
+<div id="cl"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let logs=ld('logs',[]),mem=ld('mem',[]),cons=ld('cons',[]),cont=false,lis=false,spk=false,rec;
+function show(){
+$('log').innerHTML=logs.slice(-25).map(x=>'<div>'+x+'</div>').join('');
+$('log').scrollTop=99999;
+$('cl').innerHTML=cons.map(c=>'<div>'+c.n+' '+c.p+'</div>').join('');
+}
+function add(x){logs.push(x);localStorage.setItem('logs',JSON.stringify(logs));show()}
+function say(t){
+add('जारविस: '+t);
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';
+u.onstart=()=>spk=true;
+u.onend=()=>{spk=false;if(cont)go()};
+speechSynthesis.speak(u);
+}
+function find(n){n=n.trim();return cons.find(c=>n.includes(c.n))}
+function open_(u){setTimeout(()=>{location.href=u},1500)}
+function handle(t){
+add('आप: '+t);
+let m;
+if(/समय|टाइम/.test(t)){say('अभी '+new Date().toLocaleTimeString('hi-IN',{hour:'numeric',minute:'2-digit'})+' हुए हैं');return}
+if(/तारीख/.test(t)){say('आज '+new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long'})+' है');return}
+if(m=t.match(/याद रखो (.+)/)){mem.push(m[1]);localStorage.setItem('mem',JSON.stringify(mem));say('याद रख लिया');return}
+if(/क्या याद है/.test(t)){say(mem.length?mem.join('। '):'अभी कुछ याद नहीं है');return}
+if(m=t.match(/टाइमर\s*(\d+)\s*मिनट/)){say(m[1]+' मिनट का टाइमर शुरू');setTimeout(()=>say('टाइमर पूरा हुआ'),m[1]*60000);return}
+if(m=t.match(/(.+?)\s*को\s*(कॉल|फोन|फ़ोन)/)){const c=find(m[1]);if(!c){say('यह नाम संपर्क में नहीं मिला');return}say(c.n+' को कॉल लगा रहा हूँ');open_('tel:+'+c.p);return}
+if(m=t.match(/(.+?)\s*को\s*मैसेज\s*भेजो\s*(.*)/)){const c=find(m[1]);if(!c){say('यह नाम संपर्क में नहीं मिला');return}say(c.n+' को मैसेज तैयार कर रहा हूँ, भेजना आप दबाइए');open_('https://wa.me/'+c.p+'?text='+encodeURIComponent(m[2]));return}
+if(/यूट्यूब/.test(t)){say('यूट्यूब खोल रहा हूँ');open_('https://youtube.com');return}
+if(m=t.match(/सर्च (.+)/)){say('ढूँढ रहा हूँ');open_('https://www.google.com/search?q='+encodeURIComponent(m[1]));return}
+if(m=t.match(/गाना चलाओ (.+)/)){say('गाना ढूँढ रहा हूँ');open_('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]));return}
+if(m=t.match(/रास्ता (.+)/)){say('रास्ता खोल रहा हूँ');open_('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]));return}
+say('यह मुझे अभी नहीं आता');
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function go(){
+if(!SR){$('status').textContent='क्रोम में खोलिए';return}
+if(lis||spk)return;
+rec=new SR();rec.lang='hi-IN';
+rec.onstart=()=>{lis=true;$('orb').classList.add('on');$('status').textContent='सुन रहा हूँ'};
+rec.onresult=e=>handle(e.results[0][0].transcript);
+rec.onend=()=>{lis=false;$('orb').classList.remove('on');$('status').textContent='बटन दबाइए';if(cont&&!spk)setTimeout(go,500)};
+try{rec.start()}catch(e){}
+}
+$('b1').onclick=go;
+$('orb').onclick=go;
+$('b2').onclick=()=>{cont=!cont;$('b2').textContent='लगातार सुनो: '+(cont?'चालू':'बंद');if(cont)go()};
+$('add').onclick=()=>{const n=$('cn').value.trim(),p=$('cp').value.trim();if(n&&p){cons.push({n,p});localStorage.setItem('cons',JSON.stringify(cons));$('cn').value=$('cp').value='';show()}};
+show();
+</script>
+</body>
+</html>
