@@ -66,7 +66,8 @@ if(/यूट्यूब/.test(t)){say('यूट्यूब खोल रह�
 if(m=t.match(/सर्च (.+)/)){say('ढूँढ रहा हूँ');open_('https://www.google.com/search?q='+encodeURIComponent(m[1]));return}
 if(m=t.match(/गाना चलाओ (.+)/)){say('गाना ढूँढ रहा हूँ');open_('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]));return}
 if(m=t.match(/रास्ता (.+)/)){say('रास्ता खोल रहा हूँ');open_('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]));return}
-say('यह मुझे अभी नहीं आता');
+sayif(/हेलो|नमस्ते|हाय/.test(t)){say('जी पवन जी, बताइए');return;}
+  ('यह मुझे अभी नहीं आता');
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function go(){
