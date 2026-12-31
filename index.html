@@ -71,6 +71,7 @@ if(m=t.match(/रास्ता (.+)/)){say('रास्ता खोल र�
 if(m=t.match(/(?:सर्च|खोजो|ढूँढो|ढूंढो)\s*(.+)/)){say('ढूँढ रहा हूँ');open_('https://www.google.com/search?q='+encodeURIComponent(m[1]));return}
 if(m=t.match(/(?:रास्ता|रूट|नेविगेट)\s*(.+)/)){say('रास्ता खोल रहा हूँ');open_('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]));return}
 if(/व्हाट्सऐप|वॉट्सऐप|व्हाट्सएप/.test(t)){say('व्हाट्सऐप खोल रहा हूँ');open_('intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;end');return}
+  if(/इंस्टा|इंस्टाग्राम/.test(t)){say('इंस्टाग्राम खोल रहा हूँ');open_('https://www.instagram.com/');return}
 if(/गूगल मैप|मैप्स|नक्शा/.test(t)){say('नक्शा खोल रहा हूँ');open_('https://www.google.com/maps');return}
 ask(t);
   }
