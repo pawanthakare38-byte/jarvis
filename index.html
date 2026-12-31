@@ -67,9 +67,11 @@ if(/यूट्यूब/.test(t)){say('यूट्यूब खोल रह�
 if(m=t.match(/सर्च (.+)/)){say('ढूँढ रहा हूँ');open_('https://www.google.com/search?q='+encodeURIComponent(m[1]));return}
 if(m=t.match(/गाना चलाओ (.+)/)){say('गाना ढूँढ रहा हूँ');open_('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]));return}
 if(m=t.match(/रास्ता (.+)/)){say('रास्ता खोल रहा हूँ');open_('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]));return}
-sayasync function ask(t){
+ask(t);
+  (
+    async function ask(t);
   let k=localStorage.getItem('gk');
-  ask(t);
+  
   if(!k){
     k=prompt('अपनी ग्रॉक चाबी डालिए');
     if(!k){say('मुझे चाबी चाहिए');return;}
@@ -89,8 +91,8 @@ sayasync function ask(t){
     say(d.choices?.[0]?.message?.content||'जवाब नहीं मिला');
   }catch(e){say('इंटरनेट में गड़बड़ है');}
         }
-  ('यह मुझे अभी नहीं आता');
-}
+  
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function go(){
 if(!SR){$('status').textContent='क्रोम में खोलिए';return}
