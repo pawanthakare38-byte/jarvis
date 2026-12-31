@@ -55,6 +55,7 @@ function open_(u){setTimeout(()=>{location.href=u},1500)}
 function handle(t){
 add('आप: '+t);
 let m;
+  if(/हेलो|हैलो|हेल्लो|नमस्ते|hello/i.test(t)){say('नमस्ते पवन जी!');return;}
 if(/समय|टाइम/.test(t)){say('अभी '+new Date().toLocaleTimeString('hi-IN',{hour:'numeric',minute:'2-digit'})+' हुए हैं');return}
 if(/तारीख/.test(t)){say('आज '+new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long'})+' है');return}
 if(m=t.match(/याद रखो (.+)/)){mem.push(m[1]);localStorage.setItem('mem',JSON.stringify(mem));say('याद रख लिया');return}
