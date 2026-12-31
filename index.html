@@ -68,7 +68,7 @@ if(m=t.match(/सर्च (.+)/)){say('ढूँढ रहा हूँ');open_
 if(m=t.match(/गाना चलाओ (.+)/)){say('गाना ढूँढ रहा हूँ');open_('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]));return}
 if(m=t.match(/रास्ता (.+)/)){say('रास्ता खोल रहा हूँ');open_('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]));return}
 ask(t);
-  (
+  }
     async function ask(t);
   let k=localStorage.getItem('gk');
   
