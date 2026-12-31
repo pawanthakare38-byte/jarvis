@@ -69,6 +69,7 @@ if(m=t.match(/गाना चलाओ (.+)/)){say('गाना ढूँढ �
 if(m=t.match(/रास्ता (.+)/)){say('रास्ता खोल रहा हूँ');open_('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]));return}
 sayasync function ask(t){
   let k=localStorage.getItem('gk');
+  ask(t);
   if(!k){
     k=prompt('अपनी ग्रॉक चाबी डालिए');
     if(!k){say('मुझे चाबी चाहिए');return;}
