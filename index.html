@@ -43,12 +43,21 @@ $('cl').innerHTML=cons.map(c=>'<div>'+c.n+' '+c.p+'</div>').join('');
 }
 function add(x){logs.push(x);localStorage.setItem('logs',JSON.stringify(logs));show()}
 function say(t){
+function pickVoice(){
+const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('hi'));
+return vs.find(v=>/female|neerja|swara|kalpana|hemlata|google/i.test(v.name))||vs[0]||null;
+}
+speechSynthesis.onvoiceschanged=()=>{};
+function say(t){
 add('जारविस: '+t);
 speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';
+const v=pickVoice();if(v)u.voice=v;
+u.rate=0.95;u.pitch=1.1;
 u.onstart=()=>spk=true;
 u.onend=()=>{spk=false;if(cont)go()};
 speechSynthesis.speak(u);
+}
 }
 function find(n){n=n.trim();return cons.find(c=>n.includes(c.n))}
 function open_(u){setTimeout(()=>{location.href=u},1500)}
