@@ -43,12 +43,15 @@ $('cl').innerHTML=cons.map(c=>'<div>'+c.n+' '+c.p+'</div>').join('');
 }
 function add(x){logs.push(x);localStorage.setItem('logs',JSON.stringify(logs));show()}
 function say(t){
+function say(t){
 add('जारविस: '+t);
 speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';
+u.pitch=1.3;u.rate=0.95;
 u.onstart=()=>spk=true;
 u.onend=()=>{spk=false;if(cont)go()};
 speechSynthesis.speak(u);
+}
 }
 function find(n){n=n.trim();return cons.find(c=>n.includes(c.n))}
 function open_(u){setTimeout(()=>{location.href=u},1500)}
